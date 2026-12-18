@@ -3,6 +3,8 @@
 This addon acts as a simple configurable execution container for applications based on Digital Alchemy.
 It defaults to the `bun` runtime, and also supports `node` and `tsx` via Alpine-packaged Node.js. It is intended for working with builds of `@digital-alchemy` Home Automation applications.
 
+The image ships a current Bun. When `run_mode` is `bun`, Code Runner reads `packageManager` from the deployed `package.json` at boot. If that field is `bun@x.y.z` and it differs from the running Bun, the requested version is installed before `bun install` and cached in the add-on’s `/data` so later restarts reuse it. If `packageManager` is missing or names another tool, the image Bun is used.
+
 Registry installs (npm / Yarn / Bun) skip package versions published in the last 48 hours as a supply-chain attack mitigation.
 
 - [Project docs](https://docs.digital-alchemy.app)

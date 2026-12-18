@@ -1,3 +1,8 @@
+## 26.8.6
+
+- honor `package.json` `packageManager` (`bun@x.y.z`) at boot so projects can pin Bun without rebuilding the add-on image
+- cache a requested Bun in `/data` so restarts reuse it instead of downloading again
+
 ## 26.8.5
 
 - install Bun via the official installer and Alpine `nodejs`/`npm` on both arches
